@@ -11,11 +11,13 @@ export default function Hero(): React.JSX.Element {
       {/* Background Image with Rich Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/solar-hero-bg.png"
-          alt="Premium Solar Energy"
+          src="/solar-hero-bg.webp"
+          alt=""
           fill
+          sizes="100vw"
           className="object-cover opacity-40 scale-105"
           priority
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0C]/80 via-transparent to-[#0A0A0C]"></div>
         <div className="absolute inset-0 bg-radial-gradient from-solar/5 to-transparent opacity-30"></div>
@@ -30,21 +32,16 @@ export default function Hero(): React.JSX.Element {
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-solar/10 border border-solar/20 mb-8 backdrop-blur-md"
           >
-            <Zap className="w-4 h-4 text-solar animate-pulse" />
+            <Zap className="w-4 h-4 text-solar animate-pulse" aria-hidden="true" />
             <span className="text-solar text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
               Case Real: Tecnologia & Energia Solar
             </span>
           </motion.div>
 
           {/* Headline */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-white leading-[1.1] tracking-tight mb-8 max-w-[950px]"
-          >
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-white leading-[1.1] tracking-tight mb-8 max-w-[950px]">
             Sites e automações para <span className="text-solar italic font-semibold text-white">empresas solares</span> venderem mais.
-          </motion.h1>
+          </h1>
 
           {/* Subheadline */}
           <motion.p 
@@ -64,7 +61,7 @@ export default function Hero(): React.JSX.Element {
             className="bg-solar/10 border border-solar/20 px-6 py-4 rounded-2xl mb-12 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 max-w-[800px] backdrop-blur-md"
           >
             <div className="w-12 h-12 bg-solar/20 rounded-full flex items-center justify-center shrink-0">
-              <Zap className="w-6 h-6 text-solar" />
+              <Zap className="w-6 h-6 text-solar" aria-hidden="true" />
             </div>
             <p className="text-white/80 font-medium text-sm md:text-base leading-relaxed">
               <strong className="text-solar block sm:inline">Showroom:</strong> Este projeto é um case real de tecnologia aplicada ao mercado solar.
@@ -78,7 +75,7 @@ export default function Hero(): React.JSX.Element {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-wrap justify-center items-center gap-3 md:gap-4 mb-12 max-w-[800px]"
           >
-            <span className="text-white/40 text-sm font-medium mr-2">Ideal para:</span>
+            <span className="text-white/70 text-sm font-medium mr-2">Ideal para:</span>
             {["Integradoras Solares", "Empresas Fotovoltaicas", "Consultorias de Energia", "Instaladores Solares", "Franquias Solares"].map((item, i) => (
               <span key={i} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs md:text-sm font-medium backdrop-blur-sm">
                 {item}

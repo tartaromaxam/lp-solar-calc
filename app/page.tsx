@@ -8,22 +8,22 @@ import Projects from "./components/Projects";
 import SocialProof from "./components/SocialProof";
 import LeadForm from "./components/LeadForm";
 import Footer from "./components/Footer";
-import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 export default function Home(): React.JSX.Element {
   return (
-    <main className="min-h-screen bg-[#0F0F12]">
+    <div className="min-h-screen bg-[#0F0F12]">
       <Navbar />
-      <Hero />
-      <PainSection />
-      <Benefits />
-      <SolarWidget />
-      <BehindTheScenes />
-      <Projects />
-      <SocialProof />
-      <LeadForm />
+      <main id="conteudo-principal">
+        <Hero />
+        <PainSection />
+        <Benefits />
+        <SolarWidget />
+        <BehindTheScenes />
+        <Projects />
+        <SocialProof />
+        <LeadForm />
+      </main>
       <Footer />
-      <FloatingWhatsApp />
-    </main>
+    </div>
   );
 }

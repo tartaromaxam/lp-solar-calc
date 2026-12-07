@@ -42,9 +42,10 @@ export default function Navbar() {
             <Link href="/" className="relative z-50 flex items-center gap-3 group">
               <div className="relative w-48 h-12 md:w-56 md:h-14 transition-transform duration-300 group-hover:scale-105">
                 <Image
-                  src="/assets/branding/logo-light.svg"
+                  src="/assets/branding/logo-light.webp"
                   alt="Mavinic Solar"
                   fill
+                  sizes="(max-width: 768px) 192px, 224px"
                   className="object-contain object-left"
                   priority={true}
                   loading="eager"
@@ -79,10 +80,13 @@ export default function Navbar() {
 
             {/* Mobile Menu Toggle */}
             <button
-              className="md:hidden relative z-50 p-2 text-white/80 hover:text-white focus:outline-none"
+              type="button"
+              aria-label={mobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden relative z-50 p-2 text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7C843] rounded-lg"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
             </button>
           </div>
         </div>
