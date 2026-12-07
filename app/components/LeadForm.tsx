@@ -22,8 +22,7 @@ export default function LeadForm(): React.JSX.Element {
     try {
       console.log("[Solar-Leads] Enviando dados de forma resiliente...", formData);
       
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000); // 8s timeout
+      const signal = AbortSignal.timeout(8000); // 8s timeout
 
       // Envia para o Backend Interno (Vercel) e Make em paralelo
       const results = await Promise.allSettled([
@@ -31,17 +30,15 @@ export default function LeadForm(): React.JSX.Element {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
-          signal: controller.signal
+          signal
         }),
         fetch("https://hook.us2.make.com/uenwaqqn6cjyrx754med5l5hcarhby46", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
-          signal: controller.signal
+          signal
         })
       ]);
-
-      clearTimeout(timeoutId);
 
       // Considera sucesso se qualquer um dos dois der certo
       const anySuccess = results.some(r => r.status === 'fulfilled' && r.value.ok);
@@ -160,45 +157,54 @@ export default function LeadForm(): React.JSX.Element {
             <form onSubmit={handleSubmit} className="space-y-8">
               <div className="grid gap-8">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.3em] text-white/30 mb-4 font-bold">Seu Nome</label>
+                  <label htmlFor="lead-name" className="block text-xs uppercase tracking-[0.2em] text-white/70 mb-4 font-bold">Seu Nome</label>
                   <input 
+                    id="lead-name"
+                    name="name"
+                    autoComplete="name"
                     required
                     type="text" 
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     placeholder="Como deseja ser chamado?"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white placeholder:text-white/20 focus:outline-none focus:border-solar/40 transition-all font-light text-lg"
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar focus:border-solar/40 transition-all font-light text-lg"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.3em] text-white/30 mb-4 font-bold">WhatsApp</label>
+                  <label htmlFor="lead-whatsapp" className="block text-xs uppercase tracking-[0.2em] text-white/70 mb-4 font-bold">WhatsApp</label>
                   <input 
+                    id="lead-whatsapp"
+                    name="whatsapp"
+                    autoComplete="tel"
                     required
                     type="tel" 
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({...formData, whatsapp: e.target.value})}
                     placeholder="(00) 00000-0000"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white placeholder:text-white/20 focus:outline-none focus:border-solar/40 transition-all font-light text-lg"
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar focus:border-solar/40 transition-all font-light text-lg"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.3em] text-white/30 mb-4 font-bold">
-                    Nome da Empresa <span className="text-white/10 italic">(Opcional)</span>
+                  <label htmlFor="lead-company" className="block text-xs uppercase tracking-[0.2em] text-white/70 mb-4 font-bold">
+                    Nome da Empresa <span className="text-white/50 italic">(Opcional)</span>
                   </label>
                   <input 
+                    id="lead-company"
+                    name="companyName"
+                    autoComplete="organization"
                     type="text" 
                     value={formData.companyName}
                     onChange={(e) => setFormData({...formData, companyName: e.target.value})}
                     placeholder="Ex: SolarTech Brasil"
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white placeholder:text-white/20 focus:outline-none focus:border-solar/40 transition-all font-light text-lg"
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar focus:border-solar/40 transition-all font-light text-lg"
                   />
                 </div>
               </div>
 
               {status.type === 'error' && (
-                <div className="bg-red-500/10 border border-red-500/50 p-5 rounded-2xl text-red-500 text-sm animate-shake">
+                <div role="alert" className="bg-red-500/10 border border-red-500/50 p-5 rounded-2xl text-red-400 text-sm animate-shake">
                   {status.message}
                 </div>
               )}
@@ -213,8 +219,8 @@ export default function LeadForm(): React.JSX.Element {
                   {loading ? "Processando..." : "🚀 Agendar Consultoria Especializada"}
                 </button>
                 
-                <div className="flex items-center justify-center gap-2 text-[10px] text-white/20 uppercase tracking-[0.3em]">
-                  <ShieldCheck className="w-3 h-3" />
+                <div className="flex items-center justify-center gap-2 text-xs text-white/60 uppercase tracking-[0.2em]">
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Seus dados estão seguros</span>
                 </div>
               </div>

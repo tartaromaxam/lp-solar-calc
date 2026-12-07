@@ -19,6 +19,9 @@ const GTM_ID = "GTM-WDGT2XPV";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://solar.mavinic.com.br"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Mavinic Solar | Tecnologia e Marketing para Empresas Solares",
   description: "Criação de sites premium, calculadoras inteligentes, automação e SEO focados em escalar as vendas de integradoras fotovoltaicas.",
   manifest: "/manifest.json",
@@ -33,10 +36,10 @@ export const metadata: Metadata = {
     siteName: "Mavinic Solar",
     images: [
       {
-        url: "/assets/branding/logo-dark.svg",
+        url: "/assets/branding/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Mavinic Solar",
+        alt: "Mavinic Solar — Sites e automações para empresas solares",
       },
     ],
     locale: "pt_BR",
@@ -46,8 +49,26 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mavinic Solar | Tecnologia para Empresas Solares",
     description: "Transforme a captação da sua integradora com sites de alta conversão e calculadoras fotovoltaicas.",
-    images: ["/assets/branding/logo-dark.svg"],
+    images: ["/assets/branding/og-image.jpg"],
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Mavinic Solar",
+      url: "https://solar.mavinic.com.br",
+      logo: "https://solar.mavinic.com.br/assets/branding/og-image.jpg",
+    },
+    {
+      "@type": "WebSite",
+      name: "Mavinic Solar",
+      url: "https://solar.mavinic.com.br",
+      inLanguage: "pt-BR",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -61,6 +82,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {GTM_ID && (
           <Script
             id="gtm-script"
@@ -78,9 +103,16 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-full flex flex-col">
+        <a
+          href="#conteudo-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#F7C843] focus:text-[#0B1220] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold"
+        >
+          Pular para o conteúdo principal
+        </a>
         {GTM_ID && (
           <noscript>
             <iframe
+              title="Google Tag Manager"
               src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
               height="0"
               width="0"

@@ -91,11 +91,12 @@ export default function SocialProof(): React.JSX.Element {
                     src={testimonial.image} 
                     alt={testimonial.name} 
                     fill 
+                    sizes="48px"
                     className="object-cover" 
                   />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold">{testimonial.name}</h4>
+                  <h3 className="text-white font-bold">{testimonial.name}</h3>
                   <p className="text-solar/80 text-xs font-medium uppercase tracking-wider">{testimonial.role}</p>
                 </div>
               </div>

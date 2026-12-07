@@ -8,9 +8,11 @@ export default function Footer(): React.JSX.Element {
           <div className="flex items-center gap-3 group">
             <div className="relative w-56 h-16 md:w-64 md:h-20 transition-transform duration-300 group-hover:scale-105">
               <Image
-                src="/assets/branding/logo-light.svg"
+                src="/assets/branding/logo-light.webp"
                 alt="Mavinic Solar"
                 fill
+                sizes="(max-width: 768px) 224px, 256px"
+                loading="lazy"
                 className="object-contain object-center"
               />
             </div>
@@ -18,7 +20,7 @@ export default function Footer(): React.JSX.Element {
         </div>
         
         <div className="pt-8 border-t border-white/5">
-          <p className="text-white/30 text-[10px] uppercase tracking-[0.4em] font-light">
+          <p className="text-white/60 text-xs uppercase tracking-[0.3em] font-light">
             © 2026 Mavinic Estúdio Digital • Todos os direitos reservados
           </p>
         </div>
